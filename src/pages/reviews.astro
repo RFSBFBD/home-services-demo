@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 ---
 <Base title="آراء العملاء" description="ماذا يقول عملاؤنا.">
-  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / آراء العملاء</div><h1>آراء العملاء</h1><p>رأي العميل هو أقوى إعلان. هذه الصفحة جاهزة لعرض تقييمات حقيقية.</p></div></section>
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / آراء العملاء</div><h1>آراء العملاء</h1><p>هذه الصفحة جاهزة لعرض تقييمات العملاء الحقيقية.</p></div></section>
   <section class="sec"><div class="wrap">
-    <p><span class="badge">تجريبي</span> لا توجد آراء حقيقية هنا عمداً. تُضاف تقييمات العملاء الفعلية (مع إذنهم) أو تُربط من خرائط جوجل.</p>
+    <p><span class="badge">تجريبي</span> لا توجد آراء هنا عمداً. تُضاف آراء العملاء الفعلية بإذنهم، أو تُربط بتقييمات خرائط جوجل.</p>
     <div class="rev">
-      {[1,2,3].map(n => <div class="r reveal"><div class="stars">{[1,2,3,4,5].map(() => <Icon name="star" size={18}/>)}</div>
-        <p>مكان لرأي عميل حقيقي رقم {n}. يتضمن اسم العميل والحي ونوع الخدمة.</p><span class="badge">مكان محجوز لرأي حقيقي</span></div>)}
+      {[1,2,3].map(n => <div class="r reveal"><div class="stars">{[1,2,3,4,5].map(() => <Icon name="star" size={20}/>)}</div>
+        <p>مكان محجوز للرأي رقم {n}: اسم العميل، والحي، ونوع الخدمة.</p><span class="badge">مكان محجوز لرأي حقيقي</span></div>)}
     </div>
   </div></section>
 </Base>

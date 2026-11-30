@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
 import CTA from '../components/CTA.astro';
 import { site, nav, services } from '../data/site.js';
 const { title, description = site.tagline, hideCta = false } = Astro.props;
@@ -29,17 +30,17 @@ const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 </head>
 <body>
-  <div class="demo-bar">نسخة تجريبية لعرض التصميم: الاسم والأرقام والمحتوى المعلّم "تجريبي" سيُستبدل ببيانات الشركة الفعلية</div>
+  <div class="demo-bar">نسخة تجريبية للتصميم. الاسم والأرقام وكل ما هو معلّم "تجريبي" يُستبدل ببيانات الشركة.</div>
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="/" aria-label={site.name}>
-        <span class="logo"><Icon name="snow" size={22}/></span><span>{site.name}</span>
+        <Logo/><span>{site.name}</span>
       </a>
       <button class="burger" aria-label="القائمة" aria-expanded="false" data-burger><Icon name="menu"/></button>
       <nav class="nav" data-nav aria-label="القائمة الرئيسية">
         {nav.map(n => n.children ? (
           <div class={`has-sub ${path.startsWith('/services') ? 'active' : ''}`}>
-            <a href={n.href} class="sub-toggle" data-sub-toggle>{n.label} <Icon name="chev" size={16}/></a>
+            <a href={n.href} class="sub-toggle" data-sub-toggle>{n.label} <Icon name="chev" size={14}/></a>
             <div class="sub">
               {services.map(s => <a href={`/services/${s.slug}/`}><Icon name={s.icon} size={18}/> {s.title}</a>)}
               <a class="sub-all" href="/services/">كل الخدمات</a>
@@ -55,8 +56,8 @@ const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
   <footer class="site-footer">
     <div class="wrap fgrid">
       <div>
-        <div class="brand light"><span class="logo"><Icon name="snow" size={22}/></span><span>{site.name}</span></div>
-        <p>{site.tagline}. تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث.</p>
+        <div class="brand light"><Logo/><span>{site.name}</span></div>
+        <p>تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث.</p>
       </div>
       <div><h3>خدماتنا</h3><ul>{services.map(s => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul></div>
       <div><h3>روابط</h3><ul><li><a href="/about/">من نحن</a></li><li><a href="/gallery/">أعمالنا</a></li><li><a href="/reviews/">آراء العملاء</a></li><li><a href="/contact/">تواصل معنا</a></li></ul></div>
@@ -90,7 +91,7 @@ const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
         const ok = f.querySelector('[name=name]').value.trim() && f.querySelector('[name=phone]').value.trim();
         const m = f.querySelector('[data-demo-msg]');
         m.hidden = false;
-        m.textContent = ok ? 'تم استلام طلبك (نموذج تجريبي: لا يتم إرسال أي بيانات). في النسخة النهائية يصل الطلب لصاحب الشركة على واتساب والبريد.' : 'من فضلك اكتب الاسم ورقم الجوال.';
+        m.textContent = ok ? 'هذا نموذج تجريبي ولم يُرسل أي شيء. في النسخة النهائية يصل الطلب إلى صاحب الشركة على واتساب والبريد.' : 'من فضلك اكتب الاسم ورقم الجوال.';
         m.classList.toggle('err', !ok);
       });
     });

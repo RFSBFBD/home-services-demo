@@ -4,39 +4,45 @@ import Icon from '../components/Icon.astro';
 import { site, services } from '../data/site.js';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '/contact/#quote';
 const why = [
-  ['users','فريق مدرّب','فنيون وعمال مدربون على كل خدمة، بزي موحد وأدوات كاملة.'],
-  ['clock','التزام بالمواعيد','نحدد موعداً واضحاً ونصل فيه. وقتك مهم.'],
-  ['tag','سعر واضح قبل البدء','عرض سعر مكتوب بدون رسوم مخفية.'],
-  ['shield','شغل مضمون','نراجع النتيجة معك قبل الانتهاء، وشروط الضمان تُكتب في العرض (تجريبي).'],
+  ['tag','السعر مكتوب قبل أن نبدأ','لا رسوم تظهر بعد انتهاء العمل. ما يُكتب في العرض هو ما تدفعه.'],
+  ['clock','موعد محدد نلتزم به','نتفق على اليوم والساعة، وإن تأخرنا نخبرك قبل الموعد.'],
+  ['users','فريق واحد لأكثر من خدمة','لا تحتاج شركة للنقل وأخرى للمكيفات وثالثة للتنظيف.'],
+  ['shield','نراجع العمل معك','نمرّ على النتيجة معك قبل المغادرة. وشروط الضمان تُكتب في العرض [تجريبي].'],
 ];
+const steps = [['تتواصل معنا','واتساب أو اتصال أو النموذج، وتخبرنا بما تحتاجه.'],['نحدد التفاصيل','معاينة أو صور، ثم تصلك تسعيرة مكتوبة.'],['ننفذ في الموعد','يصل الفريق بالمعدات وينجز العمل.'],['نراجع ونتابع','نراجع النتيجة معك، وتتواصل معنا إن لزم شيء بعدها.']];
 ---
 <Base description="تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث. شركة واحدة تنجز كل خدمات منزلك بمعاينة وسعر واضح.">
   <section class="hero">
-    <div class="wrap hero-in">
-      <span class="eyebrow"><Icon name="pin" size={16}/> نخدم {site.city} (تجريبي)</span>
-      <h1>كل خدمات بيتك<br/>عند شركة واحدة</h1>
-      <p class="lead">تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث. معاينة سريعة، سعر واضح، وفريق ملتزم بموعده.</p>
-      <div class="hero-actions">
-        <a class="btn btn-cta" href="/contact/#quote">اطلب عرض سعر مجاني</a>
-        <a class="btn btn-ghost" href={wa}><Icon name="chat" size={20}/> تواصل واتساب</a>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="label" style="color:#7fe3ea">خدمات منزلية في {site.city} (تجريبي)</div>
+        <h1>كل ما يحتاجه بيتك<br/>بطلب واحد</h1>
+        <p class="lead">تنظيف، عزل ومكافحة حشرات، تكييف، ونقل أثاث. تتواصل معنا مرة واحدة، ونرسل لك سعراً مكتوباً قبل أن نبدأ.</p>
+        <div class="hero-actions">
+          <a class="btn btn-cta" href="/contact/#quote">اطلب عرض سعر مجاني</a>
+          <a class="btn btn-ghost" href={wa}><Icon name="chat" size={20}/> راسلنا على واتساب</a>
+        </div>
+        <div class="facts">
+          <div><b>سعر مكتوب</b>قبل بدء العمل</div>
+          <div><b>موعد محدد</b>نلتزم به</div>
+          <div><b>أربع خدمات</b>وجهة واحدة للتواصل</div>
+        </div>
       </div>
-      <div class="trust">
-        <span><Icon name="check" size={18}/> معاينة وتسعير واضح</span>
-        <span><Icon name="check" size={18}/> فريق مدرب</span>
-        <span><Icon name="check" size={18}/> 4 خدمات، شركة واحدة</span>
-      </div>
+      <div class="hero-img"><div class="photo"><img src="/img/hero.webp" alt="غرفة معيشة مكيّفة ونظيفة" width="1000" height="1250" fetchpriority="high"/></div></div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="kicker">خدماتنا</span><h2>اختر الخدمة وتولى الباقي علينا</h2><p>أربع خدمات رئيسية تغطي احتياج البيت من أول النظافة لحد الانتقال.</p></div>
-      <div class="cards">
-        {services.map(s => (
-          <a class="card reveal" href={`/services/${s.slug}/`}>
-            <div class="ph"><img src={`/img/${s.img}.webp`} alt={s.title} loading="lazy" width="800" height="533"/></div>
-            <div class="bd"><div class="ico"><Icon name={s.icon}/></div><h3>{s.title}</h3><p>{s.short}</p>
-              <span class="more">التفاصيل <Icon name="arrow" size={18}/></span></div>
+      <div class="sec-head reveal"><div class="label">خدماتنا</div><h2>ما الذي نقدمه</h2></div>
+      <div class="slist">
+        {services.map((s,i) => (
+          <a class="srow reveal" href={`/services/${s.slug}/`}>
+            <span class="num">0{i+1}</span>
+            <h3><Icon name={s.icon} size={34}/>{s.title}</h3>
+            <p>{s.short}</p>
+            <div class="photo"><img src={`/img/${s.img}.webp`} alt={s.title} loading="lazy" width="400" height="267"/></div>
+            <span class="go"><Icon name="arrow" size={24}/></span>
           </a>
         ))}
       </div>
@@ -44,47 +50,45 @@ const why = [
   </section>
 
   <section class="sec alt">
-    <div class="wrap">
-      <div class="sec-head center reveal"><span class="kicker">ليه تختارنا</span><h2>راحة بالك أهم من أي حاجة</h2></div>
-      <div class="feat">{why.map(([i,t,d]) => <div class="f reveal"><div class="ico"><Icon name={i}/></div><h3>{t}</h3><p>{d}</p></div>)}</div>
+    <div class="wrap split">
+      <div class="photo reveal"><img src="/img/acmaint.webp" alt="فني يصيّن وحدة تكييف خارجية" loading="lazy"/></div>
+      <div class="reveal">
+        <div class="label">التكييف</div>
+        <h2>المكيف المتسخ يستهلك كهرباء أكثر</h2>
+        <p>الغبار على الفلتر والملفات يجعل المكيف يعمل ساعات أطول ليبرّد الغرفة نفسها. نركّب ونفك وننقل ونصيّن ونغسل ونصلح.</p>
+        <ul class="checks">
+          <li><Icon name="check"/> تركيب بتمديدات مرتبة واختبار تسريب</li>
+          <li><Icon name="check"/> صيانة قبل الصيف بدل إصلاح في منتصفه</li>
+          <li><Icon name="check"/> غسيل للوحدتين الداخلية والخارجية</li>
+        </ul>
+        <a class="btn btn-line" href="/services/air-conditioning/">كل خدمات التكييف</a>
+      </div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="wrap split">
-      <div class="reveal">
-        <span class="kicker">التكييف</span>
-        <h2>مكيف شغال بكفاءة = فاتورة أقل</h2>
-        <p>تركيب، فك ونقل، صيانة، تنظيف وغسيل، وكشف أعطال. كل خدمات المكيفات في مكان واحد.</p>
-        <ul class="checks">
-          <li><Icon name="check"/> تركيب صحيح من أول مرة</li>
-          <li><Icon name="check"/> صيانة قبل الصيف تتجنب بها الأعطال</li>
-          <li><Icon name="check"/> غسيل يرجّع كفاءة التبريد</li>
-        </ul>
-        <a class="btn btn-line" href="/services/air-conditioning/">كل خدمات التكييف</a>
-      </div>
-      <img class="reveal" src="/img/acmaint.webp" alt="فني يصيّن وحدة تكييف خارجية" loading="lazy"/>
+    <div class="wrap why">
+      <div class="reveal"><div class="label">لماذا نحن</div><h2>ما الذي يختلف عندنا</h2><p style="color:var(--slate)">أبسط ما نعدك به: أن تعرف السعر والموعد من البداية.</p></div>
+      <div class="why-list">{why.map(([i,t,d]) => <div class="why-item reveal"><Icon name={i} size={34}/><div><h3>{t}</h3><p>{d}</p></div></div>)}</div>
     </div>
   </section>
 
   <section class="sec alt">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="kicker">كيف نعمل</span><h2>أربع خطوات بسيطة</h2></div>
-      <div class="steps">
-        {[['تواصل معنا','واتساب أو اتصال أو النموذج، قل لنا ما تحتاجه.'],['معاينة وسعر','نحدد التفاصيل ونرسل لك سعراً واضحاً.'],['تنفيذ في الموعد','فريق مجهز ينجز العمل بإتقان.'],['استلام ومتابعة','نراجع النتيجة معك ونبقى على تواصل.']].map(([t,d]) => <div class="step reveal"><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
+      <div class="sec-head reveal"><div class="label">كيف نعمل معك</div><h2>أربع خطوات من الطلب إلى التسليم</h2></div>
+      <div class="timeline">{steps.map(([t,d],i) => <div class="tl reveal"><span class="n">{i+1}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
 
   <section class="sec dark">
     <div class="wrap split">
-      <img class="reveal" src="/img/moving.webp" alt="فريق ينقل الأثاث" loading="lazy"/>
       <div class="reveal">
-        <span class="kicker" style="color:#8fe9f0">انتقال كامل</span>
-        <h2>انتقل لبيتك الجديد بخدمة واحدة</h2>
-        <p>نقل وتغليف الأثاث، فك وتركيب المكيفات، تنظيف البيت القديم والجديد، وتخزين مؤقت لو احتجت. اطلب كل شيء بمكالمة واحدة وبموعد منسّق.</p>
+        <div class="label">الانتقال</div>
+        <h2>ننقل أثاثك وننقل مكيفاتك في موعد واحد</h2>
+        <p>كثير من الانتقالات تحتاج نقل عفش وفك مكيفات وتنظيفاً في الأسبوع نفسه. ننسّق الثلاثة معاً، ونوفر تخزيناً مؤقتاً إن تأخر تجهيز البيت الجديد.</p>
         <a class="btn btn-cta" href="/services/furniture-moving-storage/">تفاصيل النقل والتخزين</a>
       </div>
+      <div class="photo reveal"><img src="/img/moving.webp" alt="فريق ينقل الأثاث" loading="lazy"/></div>
     </div>
   </section>
 </Base>
