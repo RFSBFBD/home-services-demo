@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+const items = [['hero','منزل مكيّف ومريح'],['moving','نقل الأثاث بعناية'],['acmaint','غسيل وصيانة المكيفات'],['cleaning','تنظيف شامل'],['insulation','عزل حراري للأسطح'],['storage','تخزين آمن ومنظم'],['ac','تركيب المكيفات'],['pest','مكافحة الحشرات']];
+---
+<Base title="أعمالنا" description="صور من خدماتنا.">
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / أعمالنا</div><h1>أعمالنا</h1><p>صور توضيحية للخدمات. <span class="badge">تجريبي</span> الصور هنا مولّدة للعرض فقط، وتُستبدل بصور حقيقية لأعمال الشركة.</p></div></section>
+  <section class="sec"><div class="wrap gallery">
+    {items.map(([i,c]) => <figure class="reveal"><img src={`/img/${i}.webp`} alt={c} loading="lazy"/><figcaption>{c}</figcaption></figure>)}
+  </div></section>
+</Base>

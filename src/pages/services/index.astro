@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { services } from '../../data/site.js';
+---
+<Base title="خدماتنا" description="تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث.">
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / خدماتنا</div><h1>خدماتنا</h1><p>أربع خدمات، لكل واحدة صفحة بالتفاصيل. اختر ما يناسبك.</p></div></section>
+  <section class="sec"><div class="wrap">
+    {services.map((s,i) => (
+      <div class="sub-sec reveal">
+        <div class="sub-img"><img src={`/img/${s.img}.webp`} alt={s.title} loading="lazy"/></div>
+        <div><div class="ico"><Icon name={s.icon}/></div><h2>{s.title}</h2><p>{s.intro}</p>
+          <ul class="checks">{s.includes.slice(0,4).map(x => <li><Icon name="check"/> {x}</li>)}</ul>
+          <a class="btn btn-line" href={`/services/${s.slug}/`}>تفاصيل الخدمة</a></div>
+      </div>
+    ))}
+  </div></section>
+</Base>

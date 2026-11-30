@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '/contact/#quote';
+const { title = 'جاهز تبدأ؟ اطلب عرض سعر مجاني', text = 'ابعت لنا التفاصيل وهنرد عليك بسرعة بسعر واضح.' } = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div><h2>{title}</h2><p>{text}</p></div>
+    <div class="cta-actions">
+      <a class="btn btn-cta" href="/contact/#quote">اطلب عرض سعر</a>
+      <a class="btn btn-wa" href={wa}><Icon name="chat" size={20}/> واتساب</a>
+    </div>
+  </div>
+</section>

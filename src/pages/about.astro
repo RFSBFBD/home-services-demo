@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+---
+<Base title="من نحن" description="تعرف على فريقنا وطريقتنا في العمل.">
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / من نحن</div><h1>من نحن</h1><p>شركة خدمات منزلية تجمع التنظيف والعزل والتكييف ونقل الأثاث تحت مظلة واحدة.</p></div></section>
+  <section class="sec"><div class="wrap split">
+    <div class="reveal"><span class="kicker">قصتنا</span><h2>ليه شركة واحدة لكل الخدمات؟</h2>
+      <p>عادةً تحتاج أكثر من شركة: واحدة تنقل الأثاث، وأخرى تفك المكيف، وثالثة تنظف. هنا تتواصل مرة واحدة وتحصل على خدمة منسقة وسعر واضح.</p>
+      <p><span class="badge">نص تجريبي</span> تاريخ الشركة وسنوات الخبرة وعدد الفريق تُضاف هنا من بيانات العميل الحقيقية.</p></div>
+    <img class="reveal" src="/img/ac.webp" alt="فني تكييف" loading="lazy"/>
+  </div></section>
+  <section class="sec alt"><div class="wrap">
+    <div class="sec-head center reveal"><span class="kicker">قيمنا</span><h2>كيف نشتغل</h2></div>
+    <div class="feat">
+      {[['clock','الالتزام بالموعد','نحدد وقتاً ونحترمه.'],['tag','الوضوح في السعر','السعر مكتوب قبل التنفيذ.'],['shield','أمانة في التعامل','نحافظ على أثاثك وأغراضك ومنزلك.'],['users','فريق محترف','تدريب مستمر وزي موحد.']].map(([i,t,d]) => <div class="f reveal"><div class="ico"><Icon name={i}/></div><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </div></section>
+</Base>

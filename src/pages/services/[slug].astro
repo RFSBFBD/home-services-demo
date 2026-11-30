@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { services, site } from '../../data/site.js';
+export function getStaticPaths() { return services.map(s => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '/contact/#quote';
+const others = services.filter(x => x.slug !== s.slug);
+---
+<Base title={s.title} description={s.short}>
+  <section class="page-hero"><div class="wrap svc-hero">
+    <div>
+      <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/services/">خدماتنا</a> / {s.title}</div>
+      <h1>{s.headline}</h1><p>{s.intro}</p>
+      <div class="hero-actions"><a class="btn btn-cta" href={`/contact/?service=${s.slug}#quote`}>اطلب عرض سعر</a><a class="btn btn-ghost" href={wa}><Icon name="chat" size={20}/> واتساب</a></div>
+      {s.subs && <div class="subnav">{s.subs.map(x => <a href={`#${x.id}`}>{x.title}</a>)}</div>}
+    </div>
+    <img src={`/img/${s.img}.webp`} alt={s.title} width="800" height="533"/>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">ماذا تشمل الخدمة</span><h2>تفاصيل {s.title}</h2></div>
+    <ul class="checks reveal" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem 2rem">{s.includes.map(x => <li><Icon name="check"/> {x}</li>)}</ul>
+  </div></section>
+
+  {s.subs && <section class="sec alt"><div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">خدمات التكييف</span><h2>كل ما يحتاجه مكيفك</h2></div>
+    {s.subs.map(x => (
+      <div class="sub-sec reveal" id={x.id}>
+        <div class="sub-img"><img src={`/img/${x.img}.webp`} alt={x.title} loading="lazy"/></div>
+        <div><div class="ico"><Icon name={x.icon}/></div><h3 style="font-size:1.6rem">{x.title}</h3><p>{x.text}</p>
+          <ul class="checks">{x.points.map(p => <li><Icon name="check"/> {p}</li>)}</ul>
+          <a class="btn btn-line" href={`/contact/?service=${s.slug}#quote`}>اطلب {x.title}</a></div>
+      </div>))}
+  </div></section>}
+
+  <section class={`sec ${s.subs ? '' : 'alt'}`}><div class="wrap">
+    <div class="sec-head center reveal"><span class="kicker">خطوات التنفيذ</span><h2>كيف تتم الخدمة</h2></div>
+    <div class="steps">{s.steps.map(([t,d]) => <div class="step reveal"><h3>{t}</h3><p>{d}</p></div>)}</div>
+  </div></section>
+
+  <section class={`sec ${s.subs ? 'alt' : ''}`}><div class="wrap" style="max-width:820px">
+    <div class="sec-head center reveal"><span class="kicker">أسئلة شائعة</span><h2>عندك سؤال؟</h2></div>
+    {s.faq.map(([q,a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head reveal"><h2>خدمات أخرى</h2></div>
+    <div class="cards">{others.map(o => (
+      <a class="card" href={`/services/${o.slug}/`}><div class="ph"><img src={`/img/${o.img}.webp`} alt={o.title} loading="lazy"/></div>
+        <div class="bd"><h3>{o.title}</h3><span class="more">التفاصيل <Icon name="arrow" size={18}/></span></div></a>))}</div>
+  </div></section>
+</Base>

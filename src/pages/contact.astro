@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site.js';
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '#quote';
+---
+<Base title="تواصل معنا" description="اطلب عرض سعر مجاني." hideCta={true}>
+  <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / تواصل معنا</div><h1>اطلب عرض سعر</h1><p>اكتب تفاصيل طلبك وسنعاود الاتصال بك بسعر واضح.</p></div></section>
+  <section class="sec"><div class="wrap contact-grid">
+    <div id="quote"><QuoteForm/></div>
+    <div class="info">
+      <div class="i"><div class="ico"><Icon name="phone"/></div><div><strong>اتصال</strong><br/><span dir="ltr">{site.phoneDisplay}</span> <span class="badge">رقم تجريبي</span></div></div>
+      <div class="i"><div class="ico"><Icon name="chat"/></div><div><strong>واتساب</strong><br/>الرد السريع على طلباتك <span class="badge">يُربط برقم الشركة</span></div></div>
+      <div class="i"><div class="ico"><Icon name="clock"/></div><div><strong>ساعات العمل</strong><br/>{site.hours}</div></div>
+      <div class="i"><div class="ico"><Icon name="pin"/></div><div><strong>العنوان</strong><br/>{site.address}</div></div>
+    </div>
+  </div></section>
+  <script>
+    const s = new URLSearchParams(location.search).get('service');
+    if (s) { const sel = document.querySelector('select[name=service]'); if (sel) sel.value = s; }
+  </script>
+</Base>

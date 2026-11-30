@@ -1,0 +1,101 @@
+---
+import '@fontsource/readex-pro/arabic-600.css';
+import '@fontsource/readex-pro/arabic-700.css';
+import '@fontsource/readex-pro/latin-600.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { site, nav, services } from '../data/site.js';
+const { title, description = site.tagline, hideCta = false } = Astro.props;
+const path = Astro.url.pathname;
+const full = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline} في ${site.city}`;
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '/contact/#quote';
+const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{full}</title>
+  <meta name="description" content={description}/>
+  <meta name="theme-color" content="#0E2A38"/>
+  <meta property="og:title" content={full}/><meta property="og:description" content={description}/>
+  <meta property="og:locale" content="ar_SA"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+</head>
+<body>
+  <div class="demo-bar">نسخة تجريبية لعرض التصميم: الاسم والأرقام والمحتوى المعلّم "تجريبي" سيُستبدل ببيانات الشركة الفعلية</div>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label={site.name}>
+        <span class="logo"><Icon name="snow" size={22}/></span><span>{site.name}</span>
+      </a>
+      <button class="burger" aria-label="القائمة" aria-expanded="false" data-burger><Icon name="menu"/></button>
+      <nav class="nav" data-nav aria-label="القائمة الرئيسية">
+        {nav.map(n => n.children ? (
+          <div class={`has-sub ${path.startsWith('/services') ? 'active' : ''}`}>
+            <a href={n.href} class="sub-toggle" data-sub-toggle>{n.label} <Icon name="chev" size={16}/></a>
+            <div class="sub">
+              {services.map(s => <a href={`/services/${s.slug}/`}><Icon name={s.icon} size={18}/> {s.title}</a>)}
+              <a class="sub-all" href="/services/">كل الخدمات</a>
+            </div>
+          </div>
+        ) : <a href={n.href} class={path === n.href ? 'active' : ''}>{n.label}</a>)}
+        <a class="btn btn-cta nav-cta" href="/contact/#quote">اطلب عرض سعر</a>
+      </nav>
+    </div>
+  </header>
+  <main><slot/></main>
+  {!hideCta && <CTA/>}
+  <footer class="site-footer">
+    <div class="wrap fgrid">
+      <div>
+        <div class="brand light"><span class="logo"><Icon name="snow" size={22}/></span><span>{site.name}</span></div>
+        <p>{site.tagline}. تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث.</p>
+      </div>
+      <div><h3>خدماتنا</h3><ul>{services.map(s => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul></div>
+      <div><h3>روابط</h3><ul><li><a href="/about/">من نحن</a></li><li><a href="/gallery/">أعمالنا</a></li><li><a href="/reviews/">آراء العملاء</a></li><li><a href="/contact/">تواصل معنا</a></li></ul></div>
+      <div><h3>تواصل</h3><ul>
+        <li><span dir="ltr">{site.phoneDisplay}</span> <small>(تجريبي)</small></li>
+        <li>{site.email} <small>(تجريبي)</small></li>
+        <li>{site.hours}</li><li>منطقة الخدمة: {site.city} (تجريبي)</li></ul></div>
+    </div>
+    <div class="wrap copy">© {new Date().getFullYear()} {site.name} (اسم تجريبي). تصميم نموذج أولي (Demo).</div>
+  </footer>
+  <div class="float">
+    <a class="fab fab-wa" href={wa} aria-label="واتساب"><Icon name="chat" size={26}/></a>
+    <a class="fab fab-call" href={tel} aria-label="اتصل بنا"><Icon name="phone" size={24}/></a>
+  </div>
+  <script>
+    const nav = document.querySelector('[data-nav]');
+    const burger = document.querySelector('[data-burger]');
+    burger?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelector('[data-sub-toggle]')?.addEventListener('click', (e) => {
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        e.preventDefault();
+        e.currentTarget.parentElement.classList.toggle('sub-open');
+      }
+    });
+    document.querySelectorAll('[data-demo-form]').forEach((f) => {
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok = f.querySelector('[name=name]').value.trim() && f.querySelector('[name=phone]').value.trim();
+        const m = f.querySelector('[data-demo-msg]');
+        m.hidden = false;
+        m.textContent = ok ? 'تم استلام طلبك (نموذج تجريبي: لا يتم إرسال أي بيانات). في النسخة النهائية يصل الطلب لصاحب الشركة على واتساب والبريد.' : 'من فضلك اكتب الاسم ورقم الجوال.';
+        m.classList.toggle('err', !ok);
+      });
+    });
+    const io = new IntersectionObserver((en) => en.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

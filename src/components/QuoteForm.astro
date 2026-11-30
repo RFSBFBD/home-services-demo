@@ -1,0 +1,22 @@
+---
+import { services } from '../data/site.js';
+import Icon from './Icon.astro';
+const { preset = '' } = Astro.props;
+---
+<form class="quote" data-demo-form novalidate>
+  <div class="grid2">
+    <label>الاسم<input name="name" required autocomplete="name" placeholder="اسمك الكريم"/></label>
+    <label>رقم الجوال<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr"/></label>
+  </div>
+  <div class="grid2">
+    <label>الخدمة المطلوبة
+      <select name="service">
+        {services.map(s => <option value={s.slug} selected={s.slug===preset}>{s.title}</option>)}
+      </select>
+    </label>
+    <label>الحي / المنطقة<input name="area" placeholder="مثال: حي النرجس"/></label>
+  </div>
+  <label>تفاصيل الطلب<textarea name="details" rows="4" placeholder="اكتب نوع الخدمة، العدد أو المساحة، والوقت المناسب لك"></textarea></label>
+  <button class="btn btn-cta" type="submit">أرسل طلب عرض السعر <Icon name="arrow" size={18}/></button>
+  <p class="demo-note" role="status" data-demo-msg hidden>هذا نموذج تجريبي لا يرسل بيانات. في النسخة النهائية يصل الطلب لصاحب الشركة على واتساب والبريد.</p>
+</form>
