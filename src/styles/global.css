@@ -156,3 +156,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-of
 }
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* pattern: one 72px geometric tile (star + lattice), inline SVG, under 1KB */
+:root{--pat-dark:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2772%27%20height=%2772%27%20viewBox=%270%200%2072%2072%27%20fill=%27none%27%20stroke=%27%2314B8C4%27%20stroke-opacity=%27.22%27%20stroke-width=%271%27%3E%3Crect%20x=%2720%27%20y=%2720%27%20width=%2732%27%20height=%2732%27/%3E%3Crect%20x=%2720%27%20y=%2720%27%20width=%2732%27%20height=%2732%27%20transform=%27rotate%2845%2036%2036%29%27/%3E%3Ccircle%20cx=%2736%27%20cy=%2736%27%20r=%275%27/%3E%3Cpath%20d=%27M0%200l8%208M72%200l-8%208M0%2072l8-8M72%2072l-8-8%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%273%27/%3E%3Ccircle%20cx=%2772%27%20cy=%270%27%20r=%273%27/%3E%3Ccircle%20cx=%270%27%20cy=%2772%27%20r=%273%27/%3E%3Ccircle%20cx=%2772%27%20cy=%2772%27%20r=%273%27/%3E%3C/svg%3E");--pat-light:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2772%27%20height=%2772%27%20viewBox=%270%200%2072%2072%27%20fill=%27none%27%20stroke=%27%230E2A38%27%20stroke-opacity=%27.07%27%20stroke-width=%271%27%3E%3Crect%20x=%2720%27%20y=%2720%27%20width=%2732%27%20height=%2732%27/%3E%3Crect%20x=%2720%27%20y=%2720%27%20width=%2732%27%20height=%2732%27%20transform=%27rotate%2845%2036%2036%29%27/%3E%3Ccircle%20cx=%2736%27%20cy=%2736%27%20r=%275%27/%3E%3Cpath%20d=%27M0%200l8%208M72%200l-8%208M0%2072l8-8M72%2072l-8-8%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%273%27/%3E%3Ccircle%20cx=%2772%27%20cy=%270%27%20r=%273%27/%3E%3Ccircle%20cx=%270%27%20cy=%2772%27%20r=%273%27/%3E%3Ccircle%20cx=%2772%27%20cy=%2772%27%20r=%273%27/%3E%3C/svg%3E")}
+.hero,.page-hero,.cta-band,.site-footer{background-image:var(--pat-dark);background-size:72px 72px;background-position:center top}
+.hero::after,.page-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,42,56,0) 55%,rgba(14,42,56,.85));z-index:0}
+.hero,.page-hero{position:relative}.hero>*,.page-hero>*{position:relative;z-index:1}
+body{background-color:var(--bg);background-image:var(--pat-light);background-size:72px 72px}
+main>section:not(.hero):not(.page-hero):not(.cta-band){background-color:transparent}
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--navy) var(--pat-dark);background-size:72px 72px;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.loader.show,.loader.boot{opacity:1;visibility:visible;transition:opacity .15s ease}
+.loader-in{display:grid;justify-items:center;gap:1.1rem;color:#fff;font-family:var(--h);font-weight:700;font-size:1.15rem}
+.loader-mark{width:64px;height:64px;animation:lpulse 1.2s ease-in-out infinite}
+.loader-bar{width:140px;height:3px;background:rgba(255,255,255,.18);overflow:hidden;border-radius:2px}
+.loader-bar i{display:block;width:40%;height:100%;background:var(--aqua);animation:lbar 1s ease-in-out infinite}
+@keyframes lpulse{50%{transform:scale(.92);opacity:.75}}
+@keyframes lbar{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+.btn.loading{pointer-events:none;opacity:.85}.btn.loading::after{content:"";width:16px;height:16px;border:2px solid rgba(27,18,0,.3);border-top-color:#1B1200;border-radius:50%;animation:lspin .7s linear infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vt-out .18s ease both}::view-transition-new(root){animation:vt-in .22s ease both}@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.loader-mark,.loader-bar i{animation:none}.loader,.loader.show{transition:none}.reveal{opacity:1!important;transform:none!important}}
+.loader-mark svg{width:64px;height:64px}

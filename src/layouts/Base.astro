@@ -28,6 +28,8 @@ const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 </head>
 <body>
+  <div class="loader boot" id="loader" role="status" aria-label="جارٍ التحميل"><div class="loader-in"><span class="loader-mark"><Logo/></span><div class="loader-bar"><i></i></div><span>{site.name}</span></div></div>
+  <noscript><style>.loader{display:none!important}</style></noscript>
   <div class="demo-bar">نسخة تجريبية للتصميم: كل ما هو معلّم "تجريبي" يُستبدل ببيانات الشركة</div>
   <header class="site-header">
     <div class="wrap bar">
@@ -71,6 +73,18 @@ const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
     <a class="fab fab-call" href={tel} aria-label="اتصل بنا"><Icon name="phone" size={24}/><span>اتصل بنا</span></a>
   </div>
   <script>
+
+    const loader = document.getElementById('loader');
+    const hideLoader = () => { clearTimeout(window.__lt); loader.classList.remove('boot', 'show'); };
+    if (document.readyState === 'complete') hideLoader(); else { window.addEventListener('load', hideLoader); setTimeout(hideLoader, 1800); }
+    window.addEventListener('pageshow', (e) => { if (e.persisted) hideLoader(); });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+      window.__lt = setTimeout(() => loader.classList.add('show'), 150);
+    });
     const nav = document.querySelector('[data-nav]');
     const burger = document.querySelector('[data-burger]');
     const setMenu = (open) => {
@@ -91,6 +105,10 @@ const tel = site.phoneTel ? `tel:${site.phoneTel}` : '/contact/#quote';
     document.querySelectorAll('[data-demo-form]').forEach((f) => {
       f.addEventListener('submit', (e) => {
         e.preventDefault();
+        const btn = f.querySelector('button[type=submit]');
+        if (btn.classList.contains('loading')) return;
+        btn.classList.add('loading');
+        setTimeout(() => btn.classList.remove('loading'), 800);
         const ok = f.querySelector('[name=name]').value.trim() && f.querySelector('[name=phone]').value.trim();
         const m = f.querySelector('[data-demo-msg]');
         m.hidden = false;
