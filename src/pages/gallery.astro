@@ -5,6 +5,6 @@ const items = [['hero','منزل مكيّف ومريح'],['moving','نقل ال�
 <Base title="أعمالنا" description="صور من خدماتنا.">
   <section class="page-hero"><div class="wrap"><div class="crumbs"><a href="/">الرئيسية</a> / أعمالنا</div><h1>أعمالنا</h1><p><span class="badge">تجريبي</span> الصور هنا للعرض فقط، وتُستبدل بصور أعمال الشركة الفعلية.</p></div></section>
   <section class="sec"><div class="wrap gallery">
-    {items.map(([i,c]) => <figure class="reveal"><div class="photo"><img src={`/img/${i}.webp`} alt={c} loading="lazy"/></div><figcaption>{c}</figcaption></figure>)}
+    {items.map(([i,c]) => <figure class="reveal"><div class="photo"><img src={`/img/${i}.webp`} srcset={`/img/${i}-800.webp 800w, /img/${i}.webp 1536w`} sizes="(max-width:700px) 100vw, 560px" alt={c} width="1536" height="1024" loading="lazy" decoding="async"/></div><figcaption>{c}</figcaption></figure>)}
   </div></section>
 </Base>

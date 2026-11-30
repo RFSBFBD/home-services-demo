@@ -11,7 +11,7 @@ const why = [
 ];
 const steps = [['تتواصل معنا','واتساب أو اتصال أو النموذج، وتخبرنا بما تحتاجه.'],['نحدد التفاصيل','معاينة أو صور، ثم تصلك تسعيرة مكتوبة.'],['ننفذ في الموعد','يصل الفريق بالمعدات وينجز العمل.'],['نراجع ونتابع','نراجع النتيجة معك، وتتواصل معنا إن لزم شيء بعدها.']];
 ---
-<Base description="تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث. شركة واحدة تنجز كل خدمات منزلك بمعاينة وسعر واضح.">
+<Base preload="hero" preloadFull={1600} description="تنظيف، عزل ومكافحة حشرات، تكييف، ونقل وتخزين أثاث. شركة واحدة تنجز كل خدمات منزلك بمعاينة وسعر واضح.">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -28,7 +28,7 @@ const steps = [['تتواصل معنا','واتساب أو اتصال أو ال�
           <div><b>أربع خدمات</b>وجهة واحدة للتواصل</div>
         </div>
       </div>
-      <div class="hero-img"><div class="photo"><img src="/img/hero.webp" alt="غرفة معيشة مكيّفة ونظيفة" width="1000" height="1250" fetchpriority="high"/></div></div>
+      <div class="hero-img"><div class="photo"><img src="/img/hero.webp" srcset="/img/hero-800.webp 800w, /img/hero.webp 1600w" sizes="(max-width:700px) 100vw, 560px" alt="غرفة معيشة مكيّفة ونظيفة" width="1600" height="900" fetchpriority="high" decoding="async"/></div></div>
     </div>
   </section>
 
@@ -41,7 +41,7 @@ const steps = [['تتواصل معنا','واتساب أو اتصال أو ال�
             <span class="num">0{i+1}</span>
             <h3><Icon name={s.icon} size={34}/>{s.title}</h3>
             <p>{s.short}</p>
-            <div class="photo"><img src={`/img/${s.img}.webp`} alt={s.title} loading="lazy" width="400" height="267"/></div>
+            <div class="photo"><img src={`/img/${s.img}.webp`} srcset={`/img/${s.img}-800.webp 800w, /img/${s.img}.webp 1536w`} sizes="(max-width:700px) 100vw, 560px" alt={s.title} width="1536" height="1024" loading="lazy" decoding="async"/></div>
             <span class="go"><Icon name="arrow" size={24}/></span>
           </a>
         ))}
@@ -51,7 +51,7 @@ const steps = [['تتواصل معنا','واتساب أو اتصال أو ال�
 
   <section class="sec alt">
     <div class="wrap split">
-      <div class="photo reveal"><img src="/img/acmaint.webp" alt="فني يصيّن وحدة تكييف خارجية" loading="lazy"/></div>
+      <div class="photo reveal"><img src="/img/acmaint.webp" srcset="/img/acmaint-800.webp 800w, /img/acmaint.webp 1536w" sizes="(max-width:700px) 100vw, 560px" alt="فني يصيّن وحدة تكييف خارجية" width="1536" height="1024" loading="lazy" decoding="async"/></div>
       <div class="reveal">
         <div class="label">التكييف</div>
         <h2>المكيف المتسخ يستهلك كهرباء أكثر</h2>
@@ -88,7 +88,7 @@ const steps = [['تتواصل معنا','واتساب أو اتصال أو ال�
         <p>كثير من الانتقالات تحتاج نقل عفش وفك مكيفات وتنظيفاً في الأسبوع نفسه. ننسّق الثلاثة معاً، ونوفر تخزيناً مؤقتاً إن تأخر تجهيز البيت الجديد.</p>
         <a class="btn btn-cta" href="/services/furniture-moving-storage/">تفاصيل النقل والتخزين</a>
       </div>
-      <div class="photo reveal"><img src="/img/moving.webp" alt="فريق ينقل الأثاث" loading="lazy"/></div>
+      <div class="photo reveal"><img src="/img/moving.webp" srcset="/img/moving-800.webp 800w, /img/moving.webp 1536w" sizes="(max-width:700px) 100vw, 560px" alt="فريق ينقل الأثاث" width="1536" height="1024" loading="lazy" decoding="async"/></div>
     </div>
   </section>
 </Base>

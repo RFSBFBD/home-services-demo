@@ -8,7 +8,7 @@ import { services } from '../../data/site.js';
   <section class="sec"><div class="wrap">
     {services.map((s,i) => (
       <div class="sub-sec reveal">
-        <div class="sub-img"><div class="photo"><img src={`/img/${s.img}.webp`} alt={s.title} loading="lazy"/></div></div>
+        <div class="sub-img"><div class="photo"><img src={`/img/${s.img}.webp`} srcset={`/img/${s.img}-800.webp 800w, /img/${s.img}.webp 1536w`} sizes="(max-width:700px) 100vw, 560px" alt={s.title} width="1536" height="1024" loading="lazy" decoding="async"/></div></div>
         <div><div class="label">0{i+1}</div><h3><Icon name={s.icon} size={34}/>{s.title}</h3><p>{s.intro}</p>
           <ul class="checks">{s.includes.slice(0,4).map(x => <li><Icon name="check"/> {x}</li>)}</ul>
           <a class="btn btn-line" href={`/services/${s.slug}/`}>تفاصيل الخدمة</a></div>

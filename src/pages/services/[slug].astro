@@ -7,7 +7,7 @@ const { s } = Astro.props;
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '/contact/#quote';
 const others = services.filter(x => x.slug !== s.slug);
 ---
-<Base title={s.title} description={s.short}>
+<Base preload={s.img} title={s.title} description={s.short}>
   <section class="page-hero"><div class="wrap svc-hero">
     <div>
       <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/services/">خدماتنا</a> / {s.title}</div>
@@ -15,7 +15,7 @@ const others = services.filter(x => x.slug !== s.slug);
       <div class="hero-actions"><a class="btn btn-cta" href={`/contact/?service=${s.slug}#quote`}>اطلب عرض سعر</a><a class="btn btn-ghost" href={wa}><Icon name="chat" size={20}/> واتساب</a></div>
       {s.subs && <div class="subnav">{s.subs.map(x => <a href={`#${x.id}`}>{x.title}</a>)}</div>}
     </div>
-    <div class="photo"><img src={`/img/${s.img}.webp`} alt={s.title} width="800" height="600" fetchpriority="high"/></div>
+    <div class="photo"><img src={`/img/${s.img}.webp`} srcset={`/img/${s.img}-800.webp 800w, /img/${s.img}.webp 1536w`} sizes="(max-width:700px) 100vw, 560px" alt={s.title} width="1536" height="1024" fetchpriority="high" decoding="async"/></div>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -27,7 +27,7 @@ const others = services.filter(x => x.slug !== s.slug);
     <div class="sec-head reveal"><div class="label">خدمات التكييف</div><h2>كل ما يحتاجه مكيفك</h2></div>
     {s.subs.map(x => (
       <div class="sub-sec reveal" id={x.id}>
-        <div class="sub-img">{x.img ? <div class="photo"><img src={`/img/${x.img}.webp`} alt={x.title} loading="lazy"/></div> : <div class="panel"><Icon name={x.icon} size={84}/></div>}</div>
+        <div class="sub-img">{x.img ? <div class="photo"><img src={`/img/${x.img}.webp`} srcset={`/img/${x.img}-800.webp 800w, /img/${x.img}.webp 1536w`} sizes="(max-width:700px) 100vw, 560px" alt={x.title} width="1536" height="1024" loading="lazy" decoding="async"/></div> : <div class="panel"><Icon name={x.icon} size={84}/></div>}</div>
         <div><h3><Icon name={x.icon} size={32}/>{x.title}</h3><p>{x.text}</p>
           <ul class="checks">{x.points.map(p => <li><Icon name="check"/> {p}</li>)}</ul>
           <a class="btn btn-line" href={`/contact/?service=${s.slug}#quote`}>اطلب {x.title}</a></div>
@@ -47,7 +47,7 @@ const others = services.filter(x => x.slug !== s.slug);
   <section class="sec"><div class="wrap">
     <div class="sec-head"><div class="label">خدمات أخرى</div></div>
     <div class="others">{others.map(o => (
-      <a class="other" href={`/services/${o.slug}/`}><div class="photo"><img src={`/img/${o.img}.webp`} alt={o.title} loading="lazy"/></div>
+      <a class="other" href={`/services/${o.slug}/`}><div class="photo"><img src={`/img/${o.img}.webp`} srcset={`/img/${o.img}-800.webp 800w, /img/${o.img}.webp 1536w`} sizes="(max-width:700px) 100vw, 560px" alt={o.title} width="1536" height="1024" loading="lazy" decoding="async"/></div>
         <h3>{o.title} <Icon name="arrow" size={20}/></h3></a>))}</div>
   </div></section>
 </Base>
